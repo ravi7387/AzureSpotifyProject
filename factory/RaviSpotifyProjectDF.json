@@ -1,0 +1,16 @@
+{
+	"name": "RaviSpotifyProjectDF",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "1df65cc5-14d9-4a45-b844-324c3937e8e4",
+		"tenantId": "54f24996-6ebd-429d-a92d-9665573bc8be"
+	}
+}
