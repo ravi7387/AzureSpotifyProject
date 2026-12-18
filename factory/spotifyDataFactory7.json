@@ -1,0 +1,16 @@
+{
+	"name": "spotifyDataFactory7",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "0c89c71d-0333-48e4-954c-344369fea9b9",
+		"tenantId": "54f24996-6ebd-429d-a92d-9665573bc8be"
+	}
+}
