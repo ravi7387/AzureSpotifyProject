@@ -68,7 +68,10 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"container": "bronze",
-							"folder": "user",
+							"folder": {
+								"value": "@pipeline().parameters.TABLE",
+								"type": "Expression"
+							},
 							"file": {
 								"value": "@concat(pipeline().parameters.TABLE,'_',variables('current'))",
 								"type": "Expression"
