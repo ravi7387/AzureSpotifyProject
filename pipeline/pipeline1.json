@@ -11,6 +11,12 @@
 						"dependencyConditions": [
 							"Succeeded"
 						]
+					},
+					{
+						"activity": "current",
+						"dependencyConditions": [
+							"Succeeded"
+						]
 					}
 				],
 				"policy": {
@@ -62,7 +68,11 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"container": "bronze",
-							"folder": "user"
+							"folder": "user",
+							"file": {
+								"value": "@concat(pipeline().parameters.TABLE,'_',variables('current'))",
+								"type": "Expression"
+							}
 						}
 					}
 				]
@@ -102,6 +112,23 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "current",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "current",
+					"value": {
+						"value": "@utcNow()",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
@@ -112,6 +139,11 @@
 				"type": "String"
 			},
 			"CDC": {
+				"type": "String"
+			}
+		},
+		"variables": {
+			"current": {
 				"type": "String"
 			}
 		},
