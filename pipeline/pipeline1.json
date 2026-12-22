@@ -31,7 +31,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "SELECT * FROM @{pipeline().parameters.SCHEMA}.@{pipeline().parameters.TABLE} WHERE @{pipeline().parameters.CDC} > '@{activity('last_cdc').output.value[0].cdc}'",
+							"value": "SELECT * FROM @{pipeline().parameters.SCHEMA}.@{pipeline().parameters.TABLE} WHERE @{pipeline().parameters.CDC_col} > '@{activity('last_cdc').output.value[0].cdc}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -133,9 +133,14 @@
 			{
 				"name": "update_last_cdc",
 				"type": "Copy",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Max_cdc",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
@@ -151,7 +156,7 @@
 							{
 								"name": "cdc",
 								"value": {
-									"value": "ssss",
+									"value": "@activity('Max_cdc').output.resultSets[0].rows[0].cdc",
 									"type": "Expression"
 								}
 							}
@@ -227,7 +232,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "select MAX(@{pipeline().parameters.CDC}) as CDC from @{pipeline().parameters.SCHEMA}.@{pipeline().parameters.TABLE}",
+								"value": "select MAX(@{pipeline().parameters.CDC_col}) as CDC from @{pipeline().parameters.SCHEMA}.@{pipeline().parameters.TABLE}",
 								"type": "Expression"
 							}
 						}
@@ -243,7 +248,7 @@
 			"TABLE": {
 				"type": "String"
 			},
-			"CDC": {
+			"CDC_col": {
 				"type": "String"
 			}
 		},
