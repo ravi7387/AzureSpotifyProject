@@ -168,7 +168,7 @@
 									"referenceName": "ParquetDyamic",
 									"type": "DatasetReference",
 									"parameters": {
-										"container": "bonze",
+										"container": "bronze",
 										"folder": {
 											"value": "@pipeline().parameters.table",
 											"type": "Expression"
@@ -179,7 +179,7 @@
 										}
 									}
 								},
-								"enableLogging": true,
+								"enableLogging": false,
 								"storeSettings": {
 									"type": "AzureBlobFSReadSettings",
 									"recursive": true,
