@@ -1,0 +1,16 @@
+{
+	"name": "spotifyADF7",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "dd2f7a66-f9e8-4cf9-830f-3c57fd3f4ee1",
+		"tenantId": "54f24996-6ebd-429d-a92d-9665573bc8be"
+	}
+}
